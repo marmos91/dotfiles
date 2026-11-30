@@ -73,6 +73,7 @@
       "microsoft-teams"
       "netbirdio/tap/netbird-ui"
       "nordvpn"
+      "nodeterm"
       "notion"
       "obs"
       "obsidian"
