@@ -2,11 +2,10 @@
 # <mimir base URL>/.well-known/pi-models.json). pi.nix renders it as is;
 # opencode.nix derives its names and limits from it.
 #
-# Ids are the manifest's (`cubbit/mimir`, `cubbit/mimir-pro`,
-# `cubbit/mimir-slim`). The gateway also still answers the older
-# `vllm/mimir` and `cubbit/mimir-small`, but pi and opencode only offer
-# what is listed here, and the live pi settings already default to
-# `cubbit/mimir-pro`.
+# Ids are the manifest's (`cubbit/mimir`, `cubbit/mimir-duo`,
+# `cubbit/mimir-slim`). The gateway also still answers older ids
+# (`cubbit/mimir-pro` is now an alias of Duo), but pi and opencode only
+# offer what is listed here.
 [
   {
     id = "cubbit/mimir";
@@ -33,9 +32,10 @@
     };
   }
   {
+    # Duo (formerly Pro): a second opinion from another model family.
     # As the manifest: no "off" level and no sampling params.
-    id = "cubbit/mimir-pro";
-    name = "Mimir Pro";
+    id = "cubbit/mimir-duo";
+    name = "Mimir Duo";
     reasoning = true;
     input = [ "text" "image" ];
     contextWindow = 917504;
@@ -64,8 +64,9 @@
       off = "none";
       minimal = "low";
       low = "low";
-      medium = "medium";
-      high = "medium";
+      # Slim rejects "medium"; as the manifest, medium and high send "high".
+      medium = "high";
+      high = "high";
       xhigh = "xhigh";
       max = "xhigh";
     };

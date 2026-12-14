@@ -1,7 +1,7 @@
 {
   "theme": "catppuccin-mocha",
   "defaultProvider": "cubbit-headroom",
-  "defaultModel": "cubbit/mimir-pro",
+  "defaultModel": "cubbit/mimir-duo",
   "defaultThinkingLevel": "medium",
   "hideThinkingBlock": true,
   "tuiMode": "fullscreen",
@@ -24,8 +24,8 @@
     "modelOverrides": {
       "cubbit/cubbit/mimir": { "reserveTokens": 131072 },
       "cubbit-headroom/cubbit/mimir": { "reserveTokens": 131072 },
-      "cubbit/cubbit/mimir-pro": { "reserveTokens": 131072 },
-      "cubbit-headroom/cubbit/mimir-pro": { "reserveTokens": 131072 },
+      "cubbit/cubbit/mimir-duo": { "reserveTokens": 131072 },
+      "cubbit-headroom/cubbit/mimir-duo": { "reserveTokens": 131072 },
       "cubbit/cubbit/mimir-slim": { "reserveTokens": 32768 },
       "cubbit-headroom/cubbit/mimir-slim": { "reserveTokens": 32768 }
     }

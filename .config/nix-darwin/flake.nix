@@ -28,15 +28,13 @@
     # home/agent-skills.nix runs the package installer from it at activation.
     # To upgrade: change the tag, `nix flake update mySkills`, `rebuild`.
     mySkills = {
-      url = "github:marmos91/skills/v0.8.0";
+      url = "github:marmos91/skills/v0.9.0";
       flake = false;
     };
     # Davide's Claude Code <-> Mimir gateway (it-router). Built from source
-    # by home/programs/utilities/claude-mimir.nix. Our fork keeps Mimir's
-    # reasoning across turns (didimelli/claude-mimir#10); switch back to
-    # github:didimelli/claude-mimir once that merges.
+    # by home/programs/utilities/claude-mimir.nix.
     claude-mimir = {
-      url = "github:marmos91/claude-mimir/fix/replay-reasoning";
+      url = "github:didimelli/claude-mimir";
       flake = false;
     };
   };

@@ -38,16 +38,15 @@
     "claude-mimir": {
       "flake": false,
       "locked": {
-        "lastModified": 1794475118,
-        "narHash": "sha256-I/SmR8f9P9/Uw7Njxuwck1nKMAmzPn0e2MUV7mfpjVk=",
-        "owner": "marmos91",
+        "lastModified": 1796809544,
+        "narHash": "sha256-MhsNZGPK2T5P9nAXKcHOjbex1Xm0zHPKlx7amjV/Dzc=",
+        "owner": "didimelli",
         "repo": "claude-mimir",
-        "rev": "9d84e7ae18fdecf6334e97de29f69c56852b5503",
+        "rev": "9ba62922c917fe76787d03aac4a2e7d3b6c1fcd9",
         "type": "github"
       },
       "original": {
-        "owner": "marmos91",
-        "ref": "fix/replay-reasoning",
+        "owner": "didimelli",
         "repo": "claude-mimir",
         "type": "github"
       }
@@ -191,16 +190,16 @@
     "mySkills": {
       "flake": false,
       "locked": {
-        "lastModified": 1794917058,
-        "narHash": "sha256-7zoycZHyBB7dbuTE2StQLw4T55pRuMyQS7/R2Cu5h+g=",
+        "lastModified": 1796858261,
+        "narHash": "sha256-IFO87e+Sdn1EfsPQM66GYDFIlKU0zdVfDKksJ7DY0qw=",
         "owner": "marmos91",
         "repo": "skills",
-        "rev": "a54b206cd144c19fe8a8591e9ad7095131204f3f",
+        "rev": "f4611d957a3f498328347ab306675835edfb476e",
         "type": "github"
       },
       "original": {
         "owner": "marmos91",
-        "ref": "v0.8.0",
+        "ref": "v0.9.0",
         "repo": "skills",
         "type": "github"
       }
