@@ -45,3 +45,11 @@ rex.bind("shift+up", "session.previous")
 rex.bind("shift+down", "session.next")
 rex.bind("alt+shift+k", "session.previous")
 rex.bind("alt+shift+j", "session.next")
+
+-- tmux defaults: zoom, close pane, close tab, go to tab N
+rex.bind("ctrl+space>z", "pane.zoom")
+rex.bind("ctrl+space>x", "pane.close")
+rex.bind("ctrl+space>shift+7", "client.tab.close") -- &
+for i = 1, 9 do
+  rex.bind("ctrl+space>" .. i, "client.tab.goto", { index = i })
+end
