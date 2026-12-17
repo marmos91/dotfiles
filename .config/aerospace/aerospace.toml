@@ -1,5 +1,10 @@
 # Stowed from ~/.dotfiles/.config/aerospace/aerospace.toml: edit the repo copy.
 
+config-version = 2
+
+# v2 no longer infers these from the alt-N bindings; keep them in sync
+persistent-workspaces = ['1', '2', '3', '4']
+
 # Start AeroSpace at login
 start-at-login = true
 
