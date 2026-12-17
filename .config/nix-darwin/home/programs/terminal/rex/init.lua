@@ -29,6 +29,8 @@ rex.bind("shift+left", "client.tab.previous")
 rex.bind("shift+right", "client.tab.next")
 rex.bind("alt+shift+h", "client.tab.previous")
 rex.bind("alt+shift+l", "client.tab.next")
+rex.bind("ctrl+space>n", "client.tab.next")
+rex.bind("ctrl+space>p", "client.tab.previous")
 
 rex.bind("ctrl+space>c", "client.tab.new")
 rex.bind("alt+shift+left", "client.tab.move.backward") -- shift+arrows switch tabs, alt+shift+arrows move them
