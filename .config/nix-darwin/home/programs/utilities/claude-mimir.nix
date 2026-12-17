@@ -6,10 +6,11 @@
 # api.anthropic.com unchanged (same headers, so the Claude subscription login
 # keeps working). `claude-mimir` runs `headroom wrap claude` with it-router as
 # headroom's upstream: claude -> headroom -> it-router -> Mimir or Anthropic.
-# On darwin the `claude` alias (shell/common.nix) is `claude-mimir`. The subagents mimir, mimir-pro and mimir-slim select the Mimir models.
+# On darwin the `claude` alias (shell/common.nix) is `claude-mimir`.
+# The subagents mimir, mimir-duo and mimir-slim select the Mimir models.
 #
 # MIMIR_API=openai: the gateway translates to Mimir's /v1, the base URL that
-# sops already holds. On /anthropic, mimir-pro sometimes reasons until
+# sops already holds. On /anthropic, mimir-pro (now Duo) sometimes reasons until
 # max_tokens and returns an empty turn (upstream README, issue #4: 4 of 7
 # probe runs on /anthropic, 0 of 7 on /v1 with an effort set).
 #
@@ -68,7 +69,7 @@ in
 lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   home.packages = [ claude-mimir ];
 
-  home.file = lib.genAttrs [ "mimir" "mimir-pro" "mimir-slim" ] (n: {
+  home.file = lib.genAttrs [ "mimir" "mimir-duo" "mimir-slim" ] (n: {
     target = ".claude/agents/${n}.md";
     source = "${src}/agents/${n}.md";
   });

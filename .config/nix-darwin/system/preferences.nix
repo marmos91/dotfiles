@@ -24,7 +24,7 @@
           "/Applications/WhatsApp.app"
           "/Applications/Telegram.app"
           "/Applications/Slack.app"
-          "/Applications/Ghostty.app"
+          "/Applications/Rex.app"
           "/Applications/Spotify.app"
           "/System/Applications/System Settings.app"
         ];

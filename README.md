@@ -9,7 +9,7 @@ Cross-platform dotfiles for **macOS** and **Linux** (Ubuntu/GNOME), powered by N
 - **Cross-platform**: Works on macOS (Apple Silicon only: the flake builds `aarch64-darwin`) and Linux (x86_64 & aarch64)
 - **Declarative configuration**: Managed with [Nix Darwin](https://github.com/LnL7/nix-darwin) (macOS) and [Home Manager](https://github.com/nix-community/home-manager) (Linux)
 - **Consistent theming**: [Catppuccin Mocha](https://github.com/catppuccin/catppuccin) across all tools via [catppuccin/nix](https://github.com/catppuccin/nix)
-- **Terminal emulators**: [Ghostty](https://github.com/ghostty-org/ghostty)
+- **Terminal emulator and multiplexer**: Rex
 - **Shell**: Zsh with [Starship](https://starship.rs/) prompt
 - **Editor**: [Neovim](https://neovim.io/) with custom Lua configuration
 - **Terminal multiplexer**: [Tmux](https://github.com/tmux/tmux/wiki) with catppuccin theme
@@ -220,7 +220,7 @@ Run these directly if `rebuild` is not defined yet, e.g. in a shell started befo
 │   │       ├── catppuccin.nix      # Global theme config
 │   │       ├── programs/
 │   │       │   ├── desktop/        # GNOME settings (Linux)
-│   │       │   ├── terminal/       # ghostty, tmux, starship
+│   │       │   ├── terminal/       # rex, tmux, starship
 │   │       │   ├── shell/          # zsh
 │   │       │   ├── git/            # git (incl. delta), lazygit
 │   │       │   └── utilities/      # bat, fzf, btop, k9s, etc.

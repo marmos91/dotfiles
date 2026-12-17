@@ -23,7 +23,7 @@ This is a modular nix-darwin configuration that manages both system-level and us
     ├── development/         # Toolchains: go, python, rust, node, nix, shell scripts
     └── programs/
         ├── shell/           # zsh, bash, and the aliases/functions they share
-        ├── terminal/        # ghostty, tmux, tmuxinator, starship, atuin, carapace
+        ├── terminal/        # rex, tmux, tmuxinator, starship, atuin, carapace
         ├── git/             # git, lazygit
         ├── gnupg.nix        # ~/.gnupg
         ├── services/        # ssh

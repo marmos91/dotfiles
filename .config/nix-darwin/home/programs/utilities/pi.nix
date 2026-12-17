@@ -31,7 +31,7 @@
 # Two settings in that seed are load-bearing for Mimir and should not be
 # "simplified" back to the defaults:
 #
-#   compaction.modelOverrides["cubbit/cubbit/mimir"].reserveTokens = 131072 (and mimir-pro)
+#   compaction.modelOverrides["cubbit/cubbit/mimir"].reserveTokens = 131072 (and mimir-duo)
 #     The base reserveTokens stays at pi's default 16384, which is correct for
 #     ordinary models, and the Mimir entries are overridden because the value
 #     has to be the model's maxTokens. The override key is exactly

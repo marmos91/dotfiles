@@ -36,8 +36,9 @@ let
   };
 in
 {
+  # Disabled: Rex replaces Ghostty. Set true (and re-add the cask) to bring it back.
   programs.ghostty = {
-    enable = true;
+    enable = false;
     package = if isDarwin then null else pkgs.ghostty; # Use Cask on macOS, nixpkgs on Linux
     enableZshIntegration = true;
     settings = commonSettings // (if isDarwin then darwinSettings else linuxSettings);
@@ -46,7 +47,7 @@ in
   # On macOS, the Ghostty Cask reads from ~/Library/Application Support/...
   # Symlink it to the home-manager-managed XDG config so there is one source of truth
   # and the catppuccin module's theme override applies cleanly.
-  home.file."Library/Application Support/com.mitchellh.ghostty/config" = lib.mkIf isDarwin {
+  home.file."Library/Application Support/com.mitchellh.ghostty/config" = lib.mkIf (isDarwin && config.programs.ghostty.enable) {
     source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/ghostty/config";
   };
 }

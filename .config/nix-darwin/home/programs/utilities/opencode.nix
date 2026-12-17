@@ -5,7 +5,7 @@
 # files (opencode does resolve `{file:...}`, unlike pi), and the theme is
 # pinned to Catppuccin Mocha.
 #
-# Model ids are the manifest's (`cubbit/mimir`, `cubbit/mimir-pro`,
+# Model ids are the manifest's (`cubbit/mimir`, `cubbit/mimir-duo`,
 # `cubbit/mimir-slim`), which the gateway accepts as aliases of the
 # `vllm/*` names in `GET /v1/models`. opencode sends the model key
 # verbatim, so an id the gateway does not know is a hard 404.
@@ -26,6 +26,7 @@ let
   opencodeExtras."cubbit/mimir" = {
     options = thinking 50;
     variants = {
+      auto.reasoning_effort = "auto";
       none.chat_template_kwargs.thinking = false;
       low = thinking 25;
       high = thinking 50;
@@ -33,8 +34,8 @@ let
       max = thinking 100;
     };
   };
-  # As the manifest: Pro takes a named reasoning_effort, not a 0-100 number.
-  opencodeExtras."cubbit/mimir-pro".variants = lib.genAttrs [ "auto" "low" "high" "max" ] (
+  # As the manifest: Duo takes a named reasoning_effort, not a 0-100 number.
+  opencodeExtras."cubbit/mimir-duo".variants = lib.genAttrs [ "auto" "low" "high" "max" ] (
     effort: { reasoning_effort = effort; }
   );
 in
@@ -79,7 +80,7 @@ in
         }) (import ./mimir-models.nix)
       );
     };
-    model = "cubbit/cubbit/mimir-pro";
+    model = "cubbit/cubbit/mimir-duo";
     share = "disabled";
     disabled_providers = [ "opencode" ];
     theme = "catppuccin-mocha";
