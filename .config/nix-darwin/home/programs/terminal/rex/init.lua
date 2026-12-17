@@ -31,6 +31,8 @@ rex.bind("alt+shift+h", "client.tab.previous")
 rex.bind("alt+shift+l", "client.tab.next")
 
 rex.bind("ctrl+space>c", "client.tab.new")
+rex.bind("alt+shift+left", "client.tab.move.backward") -- shift+arrows switch tabs, alt+shift+arrows move them
+rex.bind("alt+shift+right", "client.tab.move.forward")
 rex.bind("ctrl+space>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 
