@@ -58,7 +58,8 @@ rex.bind("ctrl+space>shift+\\", "pane.split", { direction = "right" })
 
 -- Sessions: picker like tmux prefix+s; prev/next mirror the tab keys above
 rex.bind("ctrl+space>s", "session.switch")
-rex.bind("ctrl+space>,", "session.rename")
+rex.bind("ctrl+space>,", "client.tab.rename") -- tmux prefix+,
+rex.bind("ctrl+space>shift+4", "session.rename") -- $, as in tmux
 rex.bind("shift+up", "session.previous")
 rex.bind("shift+down", "session.next")
 rex.bind("alt+shift+k", "session.previous")
