@@ -2,7 +2,25 @@
 
 -- tmux prefix: ctrl+space
 rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
-rex.bind("ctrl+j", "pane.send_key", { key = "ctrl+j" })
+rex.bind("ctrl+j", "pane.send_key", { key = "ctrl+j" }) -- pi newline, as in tmux
+
+-- vim-tmux-navigator: ctrl+h/k/l move between panes, but go to (n)vim/fzf
+-- so smart-splits handles its own splits. ctrl+j stays with pi, as in tmux.
+local function navigate(direction)
+  return function(ctx)
+    local sid = ctx.session_id or rex.session_id
+    local ok, p = pcall(rex.call, "block.method", { session_id = sid, block_id = ctx.block_id, method = "process" })
+    local name = ok and p and p.foreground and p.foreground.name or ""
+    if name:match("^%.?g?n?vim") or name:match("^view") or name == "fzf" then
+      return false -- send the key to the program
+    end
+    rex.session.focus_direction({ session_id = sid, direction = direction })
+    return true
+  end
+end
+rex.bind("ctrl+h", navigate("left"))
+rex.bind("ctrl+k", navigate("up"))
+rex.bind("ctrl+l", navigate("right"))
 rex.bind("ctrl+space>r", "client.config.reload")
 
 rex.bind("ctrl+space>h", "pane.focus", { direction = "left" })
