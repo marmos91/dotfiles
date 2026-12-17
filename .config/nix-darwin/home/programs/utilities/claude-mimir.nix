@@ -6,8 +6,8 @@
 # api.anthropic.com unchanged (same headers, so the Claude subscription login
 # keeps working). `claude-mimir` runs `headroom wrap claude` with it-router as
 # headroom's upstream: claude -> headroom -> it-router -> Mimir or Anthropic.
-# On darwin the `claude` alias (shell/common.nix) is `claude-mimir`. The subagents mimir, mimir-duo and mimir-slim select the Mimir models.
-# Upstream ships no mimir-duo agent yet (Duo replaced Pro), so that one is written here.
+# On darwin the `claude` alias (shell/common.nix) is `claude-mimir`.
+# The subagents mimir, mimir-duo and mimir-slim select the Mimir models.
 #
 # MIMIR_API=openai: the gateway translates to Mimir's /v1, the base URL that
 # sops already holds. On /anthropic, mimir-pro (now Duo) sometimes reasons until
@@ -69,28 +69,11 @@ in
 lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   home.packages = [ claude-mimir ];
 
-  home.file = lib.genAttrs [ "mimir" "mimir-slim" ] (n: {
+  home.file = lib.genAttrs [ "mimir" "mimir-duo" "mimir-slim" ] (n: {
     target = ".claude/agents/${n}.md";
     source = "${src}/agents/${n}.md";
-  }) // {
-    mimir-duo = {
-      target = ".claude/agents/mimir-duo.md";
-      text = ''
-        ---
-        name: mimir-duo
-        description: Get a second opinion on a hard problem from Cubbit's Mimir Duo model (~1M context), a different model family from Claude and Mimir. Use for hard reasoning or to cross-check a conclusion on the company model.
-        model: cubbit/mimir-duo
-        ---
+  });
 
-        You are a subagent running on Cubbit's Mimir Duo model, delegated a task by Claude Code.
-        Work autonomously with the tools you have, verify what you claim by reading files or running
-        commands, and finish with a concise report: what you did, what you found, and anything the caller
-        must double-check. Do not ask the caller questions unless you are truly blocked.
-      '';
-    };
-  };
-
-  # it-router has a default effort only for the old ids; Duo takes low/high/max.
   # KeepAlive covers first-boot races: until sops has rendered the key and
   # the URL, the script sleeps and exits so launchd retries.
   launchd.agents.it-router = {
@@ -103,8 +86,7 @@ lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
           if [ ! -s "${keyFile}" ] || [ ! -s "${urlFile}" ]; then sleep 15; exit 1; fi
           MIMIR_API_KEY="$(cat "${keyFile}")" MIMIR_API=openai \
           MIMIR_OPENAI_URL="$(cat "${urlFile}")" \
-          exec ${lib.getExe it-router} --port ${toString port} --log "${logDir}/it-router.jsonl" \
-            --mimir-effort cubbit/mimir-duo=high
+          exec ${lib.getExe it-router} --port ${toString port} --log "${logDir}/it-router.jsonl"
         ''
       ];
       RunAtLoad = true;

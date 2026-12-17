@@ -24,6 +24,13 @@
       url = "github:backnotprop/pstack";
       flake = false;
     };
+    # samber's Golang agent skills (github:samber/cc-skills-golang).
+    # Linked into ~/.agents/skills/cc-skills-golang by home/agent-skills.nix.
+    # `nix flake update cc-skills-golang` bumps it; `rebuild` applies.
+    cc-skills-golang = {
+      url = "github:samber/cc-skills-golang";
+      flake = false;
+    };
     # My own agent skills (@marmos91/skills), pinned to a release tag.
     # home/agent-skills.nix runs the package installer from it at activation.
     # To upgrade: change the tag, `nix flake update mySkills`, `rebuild`.
@@ -49,6 +56,7 @@
       catppuccin,
       sops-nix,
       pstack,
+      cc-skills-golang,
       mySkills,
       ...
     }:
