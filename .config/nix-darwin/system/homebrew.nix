@@ -63,7 +63,6 @@
       "docker-desktop"
       "dropbox"
       "epic-games"
-      "ghostty"
       "google-chrome"
       "gpg-suite"
       "handbrake-app"
@@ -78,7 +77,7 @@
       "obsidian"
       "open-design"
       "raycast"
-      "rex-app" # Rex, terminal multiplexer (not the `rex` formula, a remote-exec tool)
+      "rex-app" # Rex, terminal emulator and multiplexer (not the `rex` formula, a remote-exec tool)
       "slack"
       "spotify"
       "steam"

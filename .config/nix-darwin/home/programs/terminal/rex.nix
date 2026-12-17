@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 {
-  # Rex terminal multiplexer keybindings, migrated from tmux and Ghostty.
+  # Rex (terminal emulator and multiplexer) keybindings, migrated from tmux and Ghostty.
   xdg.configFile."rex/init.lua".source = ./rex/init.lua;
 
   # Theme and font live in macOS defaults, not init.lua. Match Ghostty:
