@@ -28,6 +28,10 @@
         name = "cubbit/tap";
         trusted = true;
       }
+      {
+        name = "thaw-app/tap";
+        trusted = true;
+      }
     ];
 
     brews = [
@@ -83,10 +87,14 @@
       "steam"
       "tailscale-app"
       "telegram"
+      # Menu bar manager: shows status items hidden behind the notch.
+      # Thaw 2 is for macOS 26; on macOS 27 switch to the core `thaw` cask (Thaw 3).
+      "thaw-app/tap/thaw@2"
       "the-unarchiver"
       "transmission"
       "tripmode"
       "vlc"
+      "vorssaint" # menu bar toolkit; overlapping features off in home/programs/utilities/vorssaint.nix
       "whatsapp"
       "zen"
       "zoom"

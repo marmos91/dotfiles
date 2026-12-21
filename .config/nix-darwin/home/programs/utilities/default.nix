@@ -15,6 +15,7 @@
     ./obsidian.nix
     ./opencode.nix
     ./pi.nix
+    ./vorssaint.nix
     ./ripgrep.nix
     ./yazi.nix
     ./zoxide.nix
